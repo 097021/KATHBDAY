@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Kath!</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configure Tailwind to use Inter font and apply a base color */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Confetti Animation (pure CSS for celebration flair) */
+        @keyframes confetti {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+            5% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--color);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: confetti 15s infinite ease-out;
+            z-index: 1;
+        }
+
+        /* Create 15 confetti pieces with different colors, delays, and positions */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Updated Confetti Colors (Gold, Magenta, Teal) for a premium feel */
+        .confetti:nth-child(1) { --color: #fcd34d; left: 10%; animation-delay: 0s; }
+        .confetti:nth-child(2) { --color: #f472b6; left: 20%; animation-delay: 1.5s; }
+        .confetti:nth-child(3) { --color: #4ade80; left: 30%; animation-delay: 3s; }
+        .confetti:nth-child(4) { --color: #fcd34d; left: 40%; animation-delay: 4.5s; }
+        .confetti:nth-child(5) { --color: #f472b6; left: 50%; animation-delay: 6s; }
+        .confetti:nth-child(6) { --color: #4ade80; left: 60%; animation-delay: 7.5s; }
+        .confetti:nth-child(7) { --color: #fcd34d; left: 70%; animation-delay: 9s; }
+        .confetti:nth-child(8) { --color: #f472b6; left: 80%; animation-delay: 10.5s; }
+        .confetti:nth-child(9) { --color: #4ade80; left: 90%; animation-delay: 12s; }
+        .confetti:nth-child(10) { --color: #fcd34d; left: 5%; animation-delay: 13.5s; }
+        .confetti:nth-child(11) { --color: #f472b6; left: 15%; animation-delay: 15s; }
+        .confetti:nth-child(12) { --color: #4ade80; left: 25%; animation-delay: 16.5s; }
+        .confetti:nth-child(13) { --color: #fcd34d; left: 35%; animation-delay: 18s; }
+        .confetti:nth-child(14) { --color: #f472b6; left: 45%; animation-delay: 19.5s; }
+        .confetti:nth-child(15) { --color: #4ade80; left: 55%; animation-delay: 21s; }
+
+        /* Custom glow for the name (More modern than a standard shadow) */
+        .name-glow {
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.7); /* Pink glow */
+        }
+    </style>
+</head>
+<!-- Changed background to a dramatic dark slate/charcoal -->
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Confetti Container -->
+    <div class="confetti-container">
+        <!-- 15 confetti elements -->
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+    </div>
+
+    <!-- Main Message Card with Frosted Glass Effect -->
+    <!-- Added bg-white/10 (translucent white) and backdrop-blur-md -->
+    <div class="w-full max-w-lg bg-white/10 backdrop-blur-md p-6 sm:p-10 rounded-3xl shadow-2xl relative z-20 border border-white/20 transform transition duration-300 ease-in-out hover:scale-[1.03]">
+        
+        <!-- Header Section -->
+        <div class="text-center mb-8">
+            <!-- Simple, elegant header text instead of an icon -->
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-widest uppercase">
+                A Message For You
+            </h1>
+            <p class="text-xl sm:text-2xl font-light text-fuchsia-400 mt-2">
+                It's your special day!
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="text-center mb-10">
+            <!-- Name uses a richer, glowing gradient -->
+            <h2 class="text-6xl sm:text-7xl font-black mb-4 py-2 bg-clip-text text-transparent bg-gradient-to-r from-amber-300 to-fuchsia-500 name-glow">
+                KATH
+            </h2>
+            
+            <p class="text-lg sm:text-xl text-gray-200 leading-relaxed italic border border-fuchsia-400/30 p-4 rounded-xl">
+                To my dear friend, wishing you a year filled with immense joy, unforgettable adventures, and success in everything you set out to do. You deserve the best!
+            </p>
+        </div>
+
+        <!-- Signature/Footer -->
+        <!-- Adjusted text colors for the dark background -->
+        <div class="border-t border-white/30 pt-6 text-right">
+            <p class="text-lg font-semibold text-amber-300">
+                — Your friend
+            </p>
+            <p class="text-sm text-gray-400 mt-1">
+                Here's to a brilliant year ahead!
+            </p>
+        </div>
+
+    </div>
+    
+    <!-- This small script ensures Inter font is loaded if not already available -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</body>
+</html>
